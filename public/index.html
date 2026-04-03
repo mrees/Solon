@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Solonutrition: Eating Well Just for One</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet" />
+  <style>
+    /* ── Brand Colour Palette ── */
+    :root {
+      --midnight-oak:  #2C1A0C;
+      --dark-walnut:   #5C3416;
+      --chestnut:      #8B5C22;
+      --terracotta:    #B86540;
+      --warm-amber:    #D4853A;
+      --honey:         #D4B43C;
+      --warm-cream:    #E8C8A0;
+      --parchment:     #F7F0E0;
+      --sienna:        #8B4A2A;
+      --sage:          #4A8A66;
+      --sage-light:    #EAF4EE;
+      --white:         #FFFFFF;
+    }
+
+    /* ── Reset & Base ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--parchment);
+      color: var(--sienna);
+      font-family: 'Lato', sans-serif;
+      font-size: 19px;
+      line-height: 1.8;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Playfair Display', serif;
+      color: var(--midnight-oak);
+      line-height: 1.3;
+    }
+
+    h1 { font-size: 2.8rem; }
+    h2 { font-size: 2.2rem; margin-bottom: 0.6rem; }
+    h3 { font-size: 1.5rem; margin-bottom: 0.5rem; color: var(--dark-walnut); }
+
+    p { margin-bottom: 1.1rem; }
+
+    a { color: var(--terracotta); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    img { max-width: 100%; }
+
+    /* ── Navigation ── */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background-color: var(--midnight-oak);
+      z-index: 1000;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+    }
+
+    .nav-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 1.5rem;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .nav-brand {
+      color: var(--parchment);
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      padding: 1rem 0;
+      letter-spacing: 0.02em;
+    }
+
+    .nav-brand span {
+      color: var(--warm-amber);
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.2rem;
+    }
+
+    .nav-links a {
+      color: var(--warm-cream);
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 1rem 0.85rem;
+      display: block;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--warm-amber);
+      text-decoration: none;
+    }
+
+    /* ── Hero ── */
+    .hero {
+      background-color: var(--midnight-oak);
+      color: var(--parchment);
+      padding: 7rem 1.5rem 5rem;
+      text-align: center;
+    }
+
+    .hero h1 {
+      color: var(--parchment);
+      font-size: 3rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .hero h1 span {
+      color: var(--warm-amber);
+    }
+
+    .hero .tagline {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem;
+      color: var(--warm-cream);
+      margin-bottom: 1.8rem;
+      font-style: italic;
+    }
+
+    .hero p {
+      max-width: 680px;
+      margin: 0 auto 2rem;
+      color: var(--warm-cream);
+      font-size: 1.1rem;
+      line-height: 1.9;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background-color: var(--terracotta);
+      color: var(--white);
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.45rem 1.2rem;
+      border-radius: 2rem;
+      margin-bottom: 1.5rem;
+    }
+
+    /* ── Page Sections ── */
+    .section {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 5rem 1.5rem;
+      border-bottom: 1px solid var(--warm-cream);
+    }
+
+    .section:last-of-type { border-bottom: none; }
+
+    .section-label {
+      display: inline-block;
+      background-color: var(--terracotta);
+      color: var(--white);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.3rem 0.9rem;
+      border-radius: 2rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .section-intro {
+      max-width: 760px;
+      font-size: 1.1rem;
+      margin-bottom: 2rem;
+    }
+
+    /* ── Callout / Tip Box ── */
+    .callout {
+      background-color: var(--sage-light);
+      border-left: 5px solid var(--sage);
+      border-radius: 6px;
+      padding: 1.4rem 1.6rem;
+      margin: 2rem 0;
+    }
+
+    .callout h4 {
+      color: var(--sage);
+      font-size: 1.1rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .callout ul {
+      padding-left: 1.4rem;
+    }
+
+    .callout ul li {
+      margin-bottom: 0.5rem;
+    }
+
+    /* ── Download Button ── */
+    .btn-download {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background-color: var(--warm-amber);
+      color: var(--midnight-oak);
+      font-family: 'Lato', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      padding: 0.85rem 1.6rem;
+      border-radius: 6px;
+      text-decoration: none;
+      transition: background-color 0.2s, transform 0.1s;
+      margin-top: 1rem;
+      margin-right: 0.75rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .btn-download:hover {
+      background-color: var(--terracotta);
+      color: var(--white);
+      text-decoration: none;
+      transform: translateY(-1px);
+    }
+
+    .btn-download svg {
+      flex-shrink: 0;
+    }
+
+    /* ── Recipe Cards ── */
+    .recipe-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+
+    .recipe-card {
+      background-color: var(--white);
+      border: 1px solid var(--warm-cream);
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 2px 10px rgba(44,26,12,0.07);
+    }
+
+    .recipe-card-header {
+      background-color: var(--terracotta);
+      color: var(--white);
+      padding: 1.2rem 1.4rem;
+    }
+
+    .recipe-card-header h3 {
+      color: var(--white);
+      margin-bottom: 0.2rem;
+    }
+
+    .recipe-card-header p {
+      font-size: 0.9rem;
+      margin: 0;
+      opacity: 0.9;
+    }
+
+    .recipe-card-body {
+      padding: 1.4rem;
+    }
+
+    .recipe-card-body h4 {
+      color: var(--chestnut);
+      font-size: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 0.5rem;
+      margin-top: 1rem;
+    }
+
+    .recipe-card-body h4:first-child { margin-top: 0; }
+
+    .recipe-card-body ul {
+      padding-left: 1.2rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .recipe-card-body ul li { margin-bottom: 0.3rem; }
+
+    .recipe-card-body p { margin-bottom: 0.5rem; font-size: 0.97rem; }
+
+    /* ── Article Cards (Lifestyle, Exercise) ── */
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+      margin: 2rem 0;
+    }
+
+    .info-card {
+      background-color: var(--white);
+      border: 1px solid var(--warm-cream);
+      border-radius: 10px;
+      padding: 1.4rem;
+      box-shadow: 0 2px 8px rgba(44,26,12,0.06);
+    }
+
+    .info-card .icon {
+      font-size: 2rem;
+      margin-bottom: 0.7rem;
+      display: block;
+    }
+
+    .info-card h3 { font-size: 1.2rem; }
+
+    .info-card p { font-size: 0.97rem; margin-top: 0.4rem; }
+
+    /* ── Footer ── */
+    footer {
+      background-color: var(--midnight-oak);
+      color: var(--warm-cream);
+      text-align: center;
+      padding: 3rem 1.5rem;
+      font-size: 0.95rem;
+    }
+
+    footer .footer-brand {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      color: var(--parchment);
+      margin-bottom: 0.5rem;
+    }
+
+    footer .footer-brand span { color: var(--warm-amber); }
+
+    footer p { margin-bottom: 0.4rem; opacity: 0.8; }
+
+    footer .disclaimer {
+      margin-top: 1.2rem;
+      font-size: 0.82rem;
+      opacity: 0.55;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 700px) {
+      h1, .hero h1 { font-size: 2rem; }
+      h2 { font-size: 1.7rem; }
+      .nav-brand { font-size: 1rem; }
+      .nav-links a { padding: 0.8rem 0.6rem; font-size: 0.85rem; }
+      body { font-size: 18px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ════════════════════════════════════════
+       NAVIGATION
+  ════════════════════════════════════════ -->
+  <nav id="main-nav">
+    <div class="nav-inner">
+      <div class="nav-brand">Solo<span>nutrition</span></div>
+      <ul class="nav-links">
+        <li><a href="#nutrition">Diet &amp; Nutrition</a></li>
+        <li><a href="#recipes">Recipes</a></li>
+        <li><a href="#sleep">Sleep &amp; Wellbeing</a></li>
+        <li><a href="#exercise">Exercise</a></li>
+        <li><a href="#lifestyle">Lifestyle</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ════════════════════════════════════════
+       HERO
+  ════════════════════════════════════════ -->
+  <header class="hero">
+    <div class="hero-badge">Evidence-Based Advice for Healthy Ageing</div>
+    <h1>Solo<span>nutrition</span></h1>
+    <p class="tagline">Eating Well Just for One</p>
+    <p>
+      Welcome to Solonutrition — a trusted resource offering practical, evidence-based guidance
+      on nutrition, recipes, sleep, exercise, and daily living for people aged 75 and over.
+      Whether you live alone or in a retirement community, we are here to help you live well,
+      eat well, and feel your best every day.
+    </p>
+  </header>
+
+  <!-- ════════════════════════════════════════
+       SECTION 1 — DIET & NUTRITION
+  ════════════════════════════════════════ -->
+  <section class="section" id="nutrition">
+    <span class="section-label">Diet &amp; Nutrition</span>
+    <h2>Eating Well After 75</h2>
+    <p class="section-intro">
+      Good nutrition remains one of the most powerful tools for maintaining health, energy,
+      and independence as we age. The needs of our bodies change over time, and understanding
+      those changes can make a real difference to how we feel day to day.
+    </p>
+
+    <p>
+      After the age of 75, appetite often decreases while the body's need for key nutrients
+      remains the same — or even increases. Protein is especially important for preserving
+      muscle mass and strength. Calcium and Vitamin D help protect bones. B vitamins support
+      brain health and energy levels. Eating smaller, nutrient-dense meals throughout the day
+      is often more effective than three large meals.
+    </p>
+
+    <p>
+      Staying well hydrated is equally important. Older adults are at greater risk of
+      dehydration because the sense of thirst becomes less reliable with age. Aim for six to
+      eight glasses of water or other fluids each day, including herbal teas, soups, and
+      milk-based drinks.
+    </p>
+
+    <div class="callout">
+      <h4>Key Nutrients to Prioritise</h4>
+      <ul>
+        <li><strong>Protein:</strong> Fish, eggs, legumes, dairy, and lean meat support muscle health.</li>
+        <li><strong>Calcium &amp; Vitamin D:</strong> Dairy products, fortified foods, and safe sun exposure protect bones.</li>
+        <li><strong>Fibre:</strong> Wholegrains, vegetables, and fruit support digestive health.</li>
+        <li><strong>B12:</strong> Found in meat, fish, dairy, and eggs — essential for nerve function and energy.</li>
+        <li><strong>Omega-3 Fats:</strong> Oily fish such as salmon and sardines support heart and brain health.</li>
+      </ul>
+    </div>
+
+    <a class="btn-download" href="downloads/solonutrition-nutrition-guide.pdf" download>
+      <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4-4m4 4l4-4M3 17v2a2 2 0 002 2h14a2 2 0 002-2v-2"/></svg>
+      Download: 10 Tips for Healthy Eating (PDF)
+    </a>
+  </section>
+
+  <!-- ════════════════════════════════════════
+       SECTION 2 — RECIPES
+  ════════════════════════════════════════ -->
+  <section class="section" id="recipes">
+    <span class="section-label">Recipes</span>
+    <h2>Simple Recipes for One</h2>
+    <p class="section-intro">
+      Cooking for one can feel unrewarding, but it does not have to be. These recipes are
+      designed to be quick, nourishing, and delicious — with minimal waste and simple ingredients
+      that are easy to find and prepare.
+    </p>
+
+    <div class="recipe-grid">
+
+      <!-- Recipe 1 -->
+      <div class="recipe-card">
+        <div class="recipe-card-header">
+          <h3>Warm Lentil &amp; Vegetable Soup</h3>
+          <p>Serves 1 &nbsp;·&nbsp; Ready in 25 minutes &nbsp;·&nbsp; High in protein &amp; fibre</p>
+        </div>
+        <div class="recipe-card-body">
+          <h4>Ingredients</h4>
+          <ul>
+            <li>½ cup red lentils, rinsed</li>
+            <li>1 medium carrot, diced</li>
+            <li>1 stick of celery, chopped</li>
+            <li>½ small onion, finely chopped</li>
+            <li>1 clove of garlic, minced</li>
+            <li>2 cups low-salt vegetable stock</li>
+            <li>½ tsp ground cumin</li>
+            <li>1 tsp olive oil</li>
+            <li>Salt and pepper to taste</li>
+          </ul>
+          <h4>Method</h4>
+          <p>
+            Gently soften the onion, carrot, and celery in olive oil for 5 minutes.
+            Add garlic and cumin, stir for 1 minute. Add lentils and stock. Simmer for
+            15 minutes until lentils are tender. Season and serve with crusty bread.
+          </p>
+          <a class="btn-download" href="downloads/recipe-lentil-soup.pdf" download>
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4-4m4 4l4-4M3 17v2a2 2 0 002 2h14a2 2 0 002-2v-2"/></svg>
+            Download Recipe Card (PDF)
+          </a>
+        </div>
+      </div>
+
+      <!-- Recipe 2 -->
+      <div class="recipe-card">
+        <div class="recipe-card-header">
+          <h3>Baked Salmon with Roasted Vegetables</h3>
+          <p>Serves 1 &nbsp;·&nbsp; Ready in 30 minutes &nbsp;·&nbsp; Rich in Omega-3 &amp; vitamins</p>
+        </div>
+        <div class="recipe-card-body">
+          <h4>Ingredients</h4>
+          <ul>
+            <li>1 salmon fillet (approx. 150g)</li>
+            <li>½ zucchini, sliced</li>
+            <li>6 cherry tomatoes</li>
+            <li>½ red capsicum, sliced</li>
+            <li>1 tbsp olive oil</li>
+            <li>1 tsp lemon juice</li>
+            <li>Fresh or dried herbs (dill or parsley)</li>
+            <li>Salt and pepper to taste</li>
+          </ul>
+          <h4>Method</h4>
+          <p>
+            Preheat oven to 200°C. Toss vegetables in olive oil, season, and place on a
+            baking tray. Nestle the salmon fillet among the vegetables. Drizzle with lemon
+            juice and sprinkle with herbs. Bake for 20 minutes until salmon is cooked through.
+          </p>
+          <a class="btn-download" href="downloads/recipe-baked-salmon.pdf" download>
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4-4m4 4l4-4M3 17v2a2 2 0 002 2h14a2 2 0 002-2v-2"/></svg>
+            Download Recipe Card (PDF)
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════
+       SECTION 3 — SLEEP & WELLBEING
+  ════════════════════════════════════════ -->
+  <section class="section" id="sleep">
+    <span class="section-label">Sleep &amp; Wellbeing</span>
+    <h2>Sleep and Your Health</h2>
+    <p class="section-intro">
+      Quality sleep is as important to our health as good food and regular movement. Many
+      older adults experience changes in sleep patterns, but poor sleep does not have to be
+      an inevitable part of ageing.
+    </p>
+
+    <p>
+      Research consistently shows that adults over 75 need seven to eight hours of sleep per
+      night to support brain function, immune health, and emotional wellbeing. Sleep disorders
+      such as insomnia, sleep apnoea, and restless legs are common in older age and are
+      treatable — so it is always worth speaking with your doctor if sleep is a persistent concern.
+    </p>
+
+    <p>
+      Small, consistent changes to your daily routine can make a significant difference.
+      Keeping to a regular sleep schedule, limiting caffeine after midday, and creating a
+      calm, comfortable sleeping environment are all evidence-based steps that support
+      better rest.
+    </p>
+
+    <div class="callout">
+      <h4>Practical Tips for Better Sleep</h4>
+      <ul>
+        <li>Go to bed and wake up at the same time each day, including weekends.</li>
+        <li>Keep your bedroom cool, dark, and quiet.</li>
+        <li>Avoid screens (television, phone, tablet) for at least one hour before bed.</li>
+        <li>Limit alcohol — it may help you fall asleep but disrupts sleep quality.</li>
+        <li>A light snack such as warm milk or a banana before bed can be helpful.</li>
+        <li>Gentle stretching or a short evening walk can promote relaxation.</li>
+      </ul>
+    </div>
+
+    <a class="btn-download" href="downloads/solonutrition-sleep-guide.pdf" download>
+      <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4-4m4 4l4-4M3 17v2a2 2 0 002 2h14a2 2 0 002-2v-2"/></svg>
+      Download: Better Sleep Guide (PDF)
+    </a>
+  </section>
+
+  <!-- ════════════════════════════════════════
+       SECTION 4 — EXERCISE & MOVEMENT
+  ════════════════════════════════════════ -->
+  <section class="section" id="exercise">
+    <span class="section-label">Exercise &amp; Movement</span>
+    <h2>Staying Active at 75 and Beyond</h2>
+    <p class="section-intro">
+      Regular, gentle movement is one of the single most effective things you can do for your
+      health. It improves balance, reduces the risk of falls, supports heart health, lifts mood,
+      and helps maintain independence.
+    </p>
+
+    <p>
+      You do not need a gym membership or special equipment. The goal is to move your body in
+      ways that feel comfortable and enjoyable. Australia's physical activity guidelines for older
+      adults recommend at least 30 minutes of moderate activity on most days, along with balance
+      and strength exercises twice a week.
+    </p>
+
+    <div class="info-grid">
+      <div class="info-card">
+        <span class="icon">🚶</span>
+        <h3>Walking</h3>
+        <p>A 20–30 minute walk each day improves cardiovascular health, mood, and bone density. Even a gentle stroll around the block counts.</p>
+      </div>
+      <div class="info-card">
+        <span class="icon">🧘</span>
+        <h3>Chair Yoga &amp; Stretching</h3>
+        <p>Chair-based yoga improves flexibility and reduces joint stiffness. It can be done safely at home with no special equipment.</p>
+      </div>
+      <div class="info-card">
+        <span class="icon">⚖️</span>
+        <h3>Balance Exercises</h3>
+        <p>Standing on one foot, heel-to-toe walking, and simple balance drills reduce fall risk significantly when practised regularly.</p>
+      </div>
+      <div class="info-card">
+        <span class="icon">💪</span>
+        <h3>Resistance &amp; Strength</h3>
+        <p>Light resistance bands or water bottles used as weights help maintain muscle mass. Aim for two sessions per week.</p>
+      </div>
+    </div>
+
+    <a class="btn-download" href="downloads/solonutrition-exercise-guide.pdf" download>
+      <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4-4m4 4l4-4M3 17v2a2 2 0 002 2h14a2 2 0 002-2v-2"/></svg>
+      Download: Gentle Exercise Program (PDF)
+    </a>
+  </section>
+
+  <!-- ════════════════════════════════════════
+       SECTION 5 — LIFESTYLE
+  ════════════════════════════════════════ -->
+  <section class="section" id="lifestyle">
+    <span class="section-label">Lifestyle</span>
+    <h2>Living Well Every Day</h2>
+    <p class="section-intro">
+      Good health is about far more than what we eat. Social connection, purposeful daily
+      routines, and a positive approach to everyday tasks all contribute to long-term
+      wellbeing — particularly for those living alone or in retirement communities.
+    </p>
+
+    <p>
+      Research shows that social isolation is a significant health risk for older adults,
+      comparable in impact to smoking. Even small interactions — a phone call with a friend,
+      a chat with a neighbour, or joining a local group — can make a meaningful difference
+      to mood and mental sharpness.
+    </p>
+
+    <div class="info-grid">
+      <div class="info-card">
+        <span class="icon">🛒</span>
+        <h3>Smart Shopping</h3>
+        <p>Plan meals for the week before you shop. Buy smaller portions of fresh food more frequently to reduce waste and keep ingredients fresh.</p>
+      </div>
+      <div class="info-card">
+        <span class="icon">🤝</span>
+        <h3>Staying Connected</h3>
+        <p>Join a local walking group, book club, or community lunch programme. Regular social contact is vital for mental health and cognitive function.</p>
+      </div>
+      <div class="info-card">
+        <span class="icon">🧠</span>
+        <h3>Mental Stimulation</h3>
+        <p>Reading, puzzles, learning a new skill, or taking a short course all help keep the mind sharp and engaged.</p>
+      </div>
+      <div class="info-card">
+        <span class="icon">🌿</span>
+        <h3>Daily Routine</h3>
+        <p>A consistent daily routine — including regular mealtimes, gentle activity, and time outdoors — supports both physical and emotional health.</p>
+      </div>
+    </div>
+
+    <div class="callout">
+      <h4>For Those Living Alone</h4>
+      <ul>
+        <li>Prepare a simple weekly meal plan to make shopping and cooking easier.</li>
+        <li>Keep a regular schedule for meals, movement, and sleep.</li>
+        <li>Stay in touch with family or friends by phone or video call at least once a day.</li>
+        <li>Contact your local council about community programmes, meal services, or transport assistance.</li>
+        <li>Ask your GP about a comprehensive health assessment — these are available free to Australians over 75.</li>
+      </ul>
+    </div>
+
+    <a class="btn-download" href="downloads/solonutrition-daily-wellness-checklist.pdf" download>
+      <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4-4m4 4l4-4M3 17v2a2 2 0 002 2h14a2 2 0 002-2v-2"/></svg>
+      Download: Daily Wellness Checklist (PDF)
+    </a>
+  </section>
+
+  <!-- ════════════════════════════════════════
+       FOOTER
+  ════════════════════════════════════════ -->
+  <footer>
+    <p class="footer-brand">Solo<span>nutrition</span></p>
+    <p>Eating Well Just for One</p>
+    <p class="disclaimer">
+      The information on this website is intended for general educational purposes only.
+      It is not a substitute for professional medical or dietetic advice.
+      Always consult your doctor or a registered dietitian before making significant changes
+      to your diet, exercise routine, or medication.
+    </p>
+  </footer>
+
+  <!-- ════════════════════════════════════════
+       JAVASCRIPT — Active nav highlighting
+  ════════════════════════════════════════ -->
+  <script>
+    const sections = document.querySelectorAll('.section');
+    const navLinks = document.querySelectorAll('.nav-links a');
+
+    function setActiveLink() {
+      let currentId = '';
+      sections.forEach(section => {
+        const sectionTop = section.offsetTop - 90;
+        if (window.scrollY >= sectionTop) {
+          currentId = section.getAttribute('id');
+        }
+      });
+      navLinks.forEach(link => {
+        link.classList.remove('active');
+        if (link.getAttribute('href') === '#' + currentId) {
+          link.classList.add('active');
+        }
+      });
+    }
+
+    window.addEventListener('scroll', setActiveLink);
+    setActiveLink();
+  </script>
+
+</body>
+</html>
